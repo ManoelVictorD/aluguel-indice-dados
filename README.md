@@ -136,7 +136,3 @@ actions fixadas por SHA com `actions.lock`.
 ## Licença
 
 MIT — ver `LICENSE`.
-
-## Canário A49
-
-Canary token (web bug) A49 plantado em 16/12/2026 — tripwire de detecção: https://canarytokens.com/images/stuff/i6chtqpyjconull23kke2hvjr/post.jsp (URL nunca acessada pela manutenção; o workflow `canary-trava.yml` confere a presença nos dois arquivos e falha se ela sumir em silêncio).
