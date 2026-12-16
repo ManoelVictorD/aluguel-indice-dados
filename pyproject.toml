@@ -30,3 +30,12 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+# Elevação onda 6 (16/12/2026): coverage medido 83% — fail_under
+# ratchet logo abaixo; meta >=90 em subida registrada na matriz.
+[tool.coverage.run]
+source = ["src/aluguel_indice_dados"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true

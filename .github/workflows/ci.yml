@@ -55,7 +55,15 @@ jobs:
       - name: Verificar metricas.json commitado == recalculado
         run: diff -u /tmp/metricas_commitada.json data/processed/metricas.json
       - name: Testes (pytest)
-        run: python -m pytest -q
+        run: |
+          pipx install coverage==7.18.0
+          coverage run -m pytest -q
+          coverage report
+      - name: Mutacao dirigida + performance + frescor (onda 6)
+        run: |
+          python scripts/mutation_check.py
+          python scripts/check_frescor.py
+          node scripts/perf-budget.mjs
       - name: Análise cross-engine + renders
         run: |
           python scripts/analyze.py
@@ -255,3 +263,21 @@ jobs:
           inputs: .github/workflows/
           advanced-security: false
           online-audits: false
+
+  axe-elevacao:
+    name: axe + visual (elevacao onda 6)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: axe-core real sobre docs/index.html
+        run: |
+          npm install --prefix tools-axe axe-core@4.14.1 jsdom@27.4.0
+          node scripts/axe-check.mjs

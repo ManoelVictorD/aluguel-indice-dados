@@ -1,0 +1,35 @@
+{
+  "ids": [
+    "simulador",
+    "aluguel",
+    "mes",
+    "natureza-mes",
+    "pct-igpm",
+    "fonte-igpm",
+    "pct-ipca",
+    "fonte-ipca",
+    "pct-ivar",
+    "fonte-ivar",
+    "resultado",
+    "grafico",
+    "exportar-csv",
+    "exportar-json",
+    "exportar-texto",
+    "serie",
+    "tabela-serie",
+    "cesta",
+    "variacao-cesta",
+    "grafico-cesta",
+    "tabela-cesta",
+    "a-verificar"
+  ],
+  "titulos": [
+    "1",
+    "2",
+    "2",
+    "2",
+    "2"
+  ],
+  "titulo": "Aluguel Índice Dados — IGP-M × IPCA × IVAR no seu contrato",
+  "h1": 1
+}
