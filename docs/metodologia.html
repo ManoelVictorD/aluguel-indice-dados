@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Metodologia — Aluguel Índice Dados</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<section class="cartao">
+<h2>Metodologia</h2>
+<h3>Reajuste</h3>
+<p>Novo aluguel = aluguel atual × (1 + acumulado de 12 meses do índice
+no mês de aniversário). A comparação aplica o mesmo contrato aos três
+índices e mede a diferença mensal e em 12 meses. Exemplo travado em
+teste: R$ 2.000 em dezembro/2026 vira R$ 2.125,20 pelo IGP-M,
+R$ 2.096,40 pelo IPCA e R$ 2.093,60 pelo IVAR; IGP-M − IPCA =
+R$ 28,80/mês.</p>
+<h3>Série 2026 honesta</h3>
+<p>Só dezembro/2026 é oficial neste dataset (IGP-M 6,26% FGV
+27/11/2026; IPCA 4,82% IBGE 11/12/2026; IVAR 4,68% FGV). Os outros
+meses nascem vazios e editáveis: a validação do dataset reprova linha
+"oficial" sem fonte registrada e data, e reprova valor em linha sem
+fonte. Valor digitado na demo é simulação do visitante, nunca oficial.</p>
+<h3>Nova cesta do IPCA em 2027</h3>
+<p>Modelo simplificado declarado: a nova cesta vale a partir de
+janeiro/2027 (peso do aluguel 3,85% → 4,64%, IBGE). O acumulado de 12
+meses que fecha no mês m de 2027 carrega m meses com o peso novo e
+12−m com o antigo; o peso efetivo é a média ponderada. A contribuição
+extra estimada é (peso efetivo − 3,85%) aplicado à variação anual
+assumida do aluguel, premissa editável com padrão de 4,68% (IVAR de
+dezembro/2026) — não é previsão do IPCA.</p>
+<h3>Reprodutibilidade</h3>
+<p><code>python scripts/build_dataset.py</code> valida os CSVs,
+simula contratos sintéticos declarados e confere agregações em DuckDB
+e Polars; divergência quebra o build. O CI reconstrói e compara com o
+<code>metricas.json</code> commitado.</p>
+<p><a href="index.html">Voltar ao simulador</a></p>
+</section>
+</main>
+</body>
+</html>

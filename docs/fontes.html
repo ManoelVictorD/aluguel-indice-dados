@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Fontes — Aluguel Índice Dados</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<section class="cartao">
+<h2>Fontes, com data em cada número</h2>
+<table>
+<thead><tr><th>Número</th><th>Fonte</th><th>Data</th></tr></thead>
+<tbody>
+<tr><td>IGP-M acumulado de 12 meses para dezembro/2026: 6,26%</td><td>FGV</td><td>27/11/2026</td></tr>
+<tr><td>IPCA acumulado de 12 meses para dezembro/2026: 4,82%</td><td>IBGE</td><td>11/12/2026</td></tr>
+<tr><td>IVAR acumulado de 12 meses para dezembro/2026: 4,68%</td><td>FGV</td><td>registro de 14/12/2026</td></tr>
+<tr><td>Nova cesta do IPCA: peso do aluguel de 3,85% para 4,64% a partir de janeiro/2027</td><td>IBGE</td><td>registro de 14/12/2026</td></tr>
+</tbody>
+</table>
+<p>Janeiro a novembro/2026 não têm acumulado com fonte registrada
+neste dataset: as linhas nascem vazias e editáveis em
+<code>data/raw/series.csv</code>, e a validação proíbe declarar
+oficial sem fonte e data. URLs e registro completo em
+<code>data/raw/fontes.csv</code>.</p>
+<p><a href="index.html">Voltar ao simulador</a></p>
+</section>
+</main>
+</body>
+</html>

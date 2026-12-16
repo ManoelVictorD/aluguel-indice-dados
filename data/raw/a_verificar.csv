@@ -1,0 +1,5 @@
+item,status,motivo,fonte_consultada,data_consulta
+series-jan-nov-2026,a confirmar na fonte oficial,"Os acumulados de janeiro a novembro/2026 dos três índices não têm fonte registrada neste dataset; as linhas nascem vazias e editáveis, fora da vitrine de números oficiais",analise-lote-16-12,2026-12-14
+metodologia-ivar,a confirmar na fonte oficial,O IVAR mede variação de aluguéis residenciais novos; conferir abrangência e defasagem antes de comparar com IGP-M e IPCA,fgv-ivar-dez-2026,2026-12-14
+detalhe-nova-cesta,a confirmar na fonte oficial,"Pesos dos demais itens da nova cesta e regras de transição não são modelados; só o peso do aluguel (3,85% para 4,64%) entra na projeção",ibge-nova-cesta-2027,2026-12-14
+clausula-do-contrato,a confirmar no contrato,"Índice, mês de aniversário, defasagem e possibilidade de troca valem o que está assinado; a simulação não altera o contrato",analise-lote-16-12,2026-12-14

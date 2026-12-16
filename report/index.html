@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Aluguel Índice Dados — relatório</title>
+<style>
+body{font-family:Georgia,serif;background:#faf6ee;color:#22301f;margin:0}
+header{background:#1e4d3b;color:#faf6ee;padding:2.5rem 1.25rem}
+header h1{margin:0;font-size:2.2rem} header h1 span{color:#e8b04b}
+main{max-width:64rem;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1rem 0;background:#fffdf6}
+th{background:#1e4d3b;color:#fff;text-align:left;padding:.5rem}
+td{border-bottom:1px solid #ddd2b8;padding:.45rem .5rem}
+.kpis{display:flex;gap:1rem;flex-wrap:wrap}
+.kpi{border:2px solid #1e4d3b;padding:1rem;min-width:10rem;background:#fffdf6}
+.kpi b{font-size:1.7rem;display:block}
+.aviso{border-left:6px solid #c8552e;background:#fdf1ea;padding:1rem}
+</style>
+</head>
+<body>
+<header><h1>Aluguel <span>Índice Dados</span></h1>
+<p>Reajuste de dezembro/2026: IGP-M 6,26% (FGV, 27/11/2026) × IPCA
+4,82% (IBGE, 11/12/2026) × IVAR 4,68% (FGV). Foto de
+2026-12-16; contratos sintéticos declarados; meses
+sem fonte oficial nascem vazios e editáveis, nunca inventados.</p></header>
+<main>
+<section class="kpis">
+<div class="kpi"><b>R$ 28,80</b>diferença
+IGP-M × IPCA por mês num aluguel de R$ 2.000</div>
+<div class="kpi"><b>R$ 345,60</b>a mesma
+diferença em 12 meses</div>
+<div class="kpi"><b>R$ 2.093,60</b>novo aluguel do
+exemplo pelo IVAR, o menor dos três em dezembro/2026</div>
+<div class="kpi"><b>33</b>linhas da série
+2026 sem fonte registrada, vazias e editáveis</div>
+</section>
+<h2>Contratos sintéticos no aniversário de dezembro/2026</h2>
+<table><thead><tr><th>Cenário</th><th>Aluguel atual</th><th>IGP-M 6,26%</th>
+<th>IPCA 4,82%</th><th>IVAR 4,68%</th><th>Diferença IGP-M − IPCA/mês</th>
+</tr></thead><tbody><tr><td>aluguel-900</td><td>R$ 900,00</td><td>R$ 956,34</td><td>R$ 943,38</td><td>R$ 942,12</td><td><strong>R$ 12,96</strong></td></tr><tr><td>aluguel-1200</td><td>R$ 1.200,00</td><td>R$ 1.275,12</td><td>R$ 1.257,84</td><td>R$ 1.256,16</td><td><strong>R$ 17,28</strong></td></tr><tr><td>aluguel-1500</td><td>R$ 1.500,00</td><td>R$ 1.593,90</td><td>R$ 1.572,30</td><td>R$ 1.570,20</td><td><strong>R$ 21,60</strong></td></tr><tr><td>aluguel-2000-exemplo</td><td>R$ 2.000,00</td><td>R$ 2.125,20</td><td>R$ 2.096,40</td><td>R$ 2.093,60</td><td><strong>R$ 28,80</strong></td></tr><tr><td>aluguel-2200</td><td>R$ 2.200,00</td><td>R$ 2.337,72</td><td>R$ 2.306,04</td><td>R$ 2.302,96</td><td><strong>R$ 31,68</strong></td></tr><tr><td>aluguel-2800</td><td>R$ 2.800,00</td><td>R$ 2.975,28</td><td>R$ 2.934,96</td><td>R$ 2.931,04</td><td><strong>R$ 40,32</strong></td></tr><tr><td>aluguel-3500</td><td>R$ 3.500,00</td><td>R$ 3.719,10</td><td>R$ 3.668,70</td><td>R$ 3.663,80</td><td><strong>R$ 50,40</strong></td></tr><tr><td>aluguel-4200</td><td>R$ 4.200,00</td><td>R$ 4.462,92</td><td>R$ 4.402,44</td><td>R$ 4.396,56</td><td><strong>R$ 60,48</strong></td></tr><tr><td>aluguel-5000</td><td>R$ 5.000,00</td><td>R$ 5.313,00</td><td>R$ 5.241,00</td><td>R$ 5.234,00</td><td><strong>R$ 72,00</strong></td></tr><tr><td>aluguel-6000</td><td>R$ 6.000,00</td><td>R$ 6.375,60</td><td>R$ 6.289,20</td><td>R$ 6.280,80</td><td><strong>R$ 86,40</strong></td></tr><tr><td>aluguel-7500</td><td>R$ 7.500,00</td><td>R$ 7.969,50</td><td>R$ 7.861,50</td><td>R$ 7.851,00</td><td><strong>R$ 108,00</strong></td></tr><tr><td>aluguel-10000</td><td>R$ 10.000,00</td><td>R$ 10.626,00</td><td>R$ 10.482,00</td><td>R$ 10.468,00</td><td><strong>R$ 144,00</strong></td></tr></tbody></table>
+<h2>Nova cesta do IPCA em 2027: efeito gradual no acumulado</h2>
+<p>Peso do aluguel de 3,85% para 4,64% a partir de janeiro/2027,
+entrando um mês por vez no acumulado de 12 meses. Contribuição extra
+estimada com variação anual assumida do aluguel de 4,68% (premissa
+editável, não previsão).</p>
+<table><thead><tr><th>Mês de fechamento do acumulado</th>
+<th>Meses de cesta nova</th><th>Peso efetivo do aluguel</th>
+<th>Contribuição extra estimada</th></tr></thead>
+<tbody><tr><td>2027-01</td><td>1 de 12</td><td>3.92%</td><td>+0.0031 p.p.</td></tr><tr><td>2027-02</td><td>2 de 12</td><td>3.98%</td><td>+0.0062 p.p.</td></tr><tr><td>2027-03</td><td>3 de 12</td><td>4.05%</td><td>+0.0092 p.p.</td></tr><tr><td>2027-04</td><td>4 de 12</td><td>4.11%</td><td>+0.0123 p.p.</td></tr><tr><td>2027-05</td><td>5 de 12</td><td>4.18%</td><td>+0.0154 p.p.</td></tr><tr><td>2027-06</td><td>6 de 12</td><td>4.25%</td><td>+0.0185 p.p.</td></tr><tr><td>2027-07</td><td>7 de 12</td><td>4.31%</td><td>+0.0216 p.p.</td></tr><tr><td>2027-08</td><td>8 de 12</td><td>4.38%</td><td>+0.0246 p.p.</td></tr><tr><td>2027-09</td><td>9 de 12</td><td>4.44%</td><td>+0.0277 p.p.</td></tr><tr><td>2027-10</td><td>10 de 12</td><td>4.51%</td><td>+0.0308 p.p.</td></tr><tr><td>2027-11</td><td>11 de 12</td><td>4.57%</td><td>+0.0339 p.p.</td></tr><tr><td>2027-12</td><td>12 de 12</td><td>4.64%</td><td>+0.0370 p.p.</td></tr></tbody></table>
+<div class="aviso"><h3>Leitura honesta</h3>
+<p>Só dezembro/2026 tem acumulado oficial neste dataset, com fonte e
+data. Janeiro a novembro/2026 estão vazios de propósito: preencha com
+o acumulado oficial do seu mês de aniversário antes de usar. Índice,
+defasagem e troca valem o que está na cláusula do contrato.</p></div>
+<p>Dataset v1.0.0 · gerado em
+2026-12-16 · reproduzível com
+<code>python scripts/build_dataset.py</code>.</p>
+</main>
+</body>
+</html>

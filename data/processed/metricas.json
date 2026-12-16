@@ -1,0 +1,736 @@
+{
+  "a_verificar": [
+    {
+      "data_consulta": "2026-12-14",
+      "fonte_consultada": "analise-lote-16-12",
+      "item": "series-jan-nov-2026",
+      "motivo": "Os acumulados de janeiro a novembro/2026 dos três índices não têm fonte registrada neste dataset; as linhas nascem vazias e editáveis, fora da vitrine de números oficiais",
+      "status": "a confirmar na fonte oficial"
+    },
+    {
+      "data_consulta": "2026-12-14",
+      "fonte_consultada": "fgv-ivar-dez-2026",
+      "item": "metodologia-ivar",
+      "motivo": "O IVAR mede variação de aluguéis residenciais novos; conferir abrangência e defasagem antes de comparar com IGP-M e IPCA",
+      "status": "a confirmar na fonte oficial"
+    },
+    {
+      "data_consulta": "2026-12-14",
+      "fonte_consultada": "ibge-nova-cesta-2027",
+      "item": "detalhe-nova-cesta",
+      "motivo": "Pesos dos demais itens da nova cesta e regras de transição não são modelados; só o peso do aluguel (3,85% para 4,64%) entra na projeção",
+      "status": "a confirmar na fonte oficial"
+    },
+    {
+      "data_consulta": "2026-12-14",
+      "fonte_consultada": "analise-lote-16-12",
+      "item": "clausula-do-contrato",
+      "motivo": "Índice, mês de aniversário, defasagem e possibilidade de troca valem o que está assinado; a simulação não altera o contrato",
+      "status": "a confirmar no contrato"
+    }
+  ],
+  "agregados": {
+    "cenarios": 12,
+    "cenarios_ivar_menor": 12,
+    "exemplo_2000": {
+      "diferenca_igpm_ipca_12_meses": 345.6,
+      "diferenca_igpm_ipca_mensal": 28.8,
+      "novo_aluguel_igpm": 2125.2,
+      "novo_aluguel_ipca": 2096.4,
+      "novo_aluguel_ivar": 2093.6
+    },
+    "itens_a_verificar": 4,
+    "linhas_a_verificar_editaveis": 33,
+    "linhas_oficiais": 3,
+    "maior_diferenca_igpm_ipca_mensal": 144.0,
+    "meses_serie": 12
+  },
+  "dataset": "aluguel-indice-dados",
+  "dezembro_2026_oficial": {
+    "IGP-M": 6.26,
+    "IPCA": 4.82,
+    "IVAR": 4.68
+  },
+  "fontes": [
+    {
+      "data_acesso": "2026-11-27",
+      "editor": "FGV",
+      "fonte_id": "fgv-igpm-dez-2026",
+      "tipo": "oficial",
+      "titulo": "IGP-M acumulado de 12 meses para reajuste de dezembro/2026: 6,26%",
+      "url": "https://portal.fgv.br/"
+    },
+    {
+      "data_acesso": "2026-12-11",
+      "editor": "IBGE",
+      "fonte_id": "ibge-ipca-dez-2026",
+      "tipo": "oficial",
+      "titulo": "IPCA acumulado de 12 meses para reajuste de dezembro/2026: 4,82%",
+      "url": "https://www.ibge.gov.br/"
+    },
+    {
+      "data_acesso": "2026-12-14",
+      "editor": "FGV",
+      "fonte_id": "fgv-ivar-dez-2026",
+      "tipo": "oficial",
+      "titulo": "IVAR acumulado de 12 meses para reajuste de dezembro/2026: 4,68%",
+      "url": "https://portal.fgv.br/"
+    },
+    {
+      "data_acesso": "2026-12-14",
+      "editor": "IBGE",
+      "fonte_id": "ibge-nova-cesta-2027",
+      "tipo": "oficial",
+      "titulo": "Nova cesta do IPCA: peso do aluguel de 3,85% para 4,64% a partir de janeiro/2027",
+      "url": "https://www.ibge.gov.br/"
+    },
+    {
+      "data_acesso": "2026-12-14",
+      "editor": "Registro de aprovação do lote 16/12",
+      "fonte_id": "analise-lote-16-12",
+      "tipo": "premissa_aprovada",
+      "titulo": "Registro da análise de mercado do lote 16/12 (valores de dezembro/2026 e nova cesta)",
+      "url": ""
+    }
+  ],
+  "gerado_em": "2026-12-16",
+  "hashes_raw_sha256": {
+    "a_verificar.csv": "90131e28e95fe55b6597040e5f53973eaad230a1f864895b736f8462fd318166",
+    "cenarios.csv": "325f8c78d90feb7430f9a09d94ded5d7ec5c3cedb61c58c0fd9e83b1b2eee87b",
+    "fontes.csv": "7e65a4fb3c3ada2e0eef2049831c8a863d320679cc956939e599500b772489de",
+    "parametros.csv": "c0a4953796000ce0f48deda443799c34754cf6de7233e14189a22efcff1b0dbd",
+    "series.csv": "a02b658d3d72321345b7b91f7bf1b4be6c4816c2f0b341dc047d944b9e127cfb"
+  },
+  "parametros": [
+    {
+      "fonte_id": "ibge-nova-cesta-2027",
+      "natureza": "oficial",
+      "obs": "Peso do aluguel na cesta do IPCA antes da nova estrutura",
+      "parametro": "peso_aluguel_cesta_atual_pct",
+      "valor": "3.85"
+    },
+    {
+      "fonte_id": "ibge-nova-cesta-2027",
+      "natureza": "oficial",
+      "obs": "Peso do aluguel na nova cesta do IPCA",
+      "parametro": "peso_aluguel_nova_cesta_pct",
+      "valor": "4.64"
+    },
+    {
+      "fonte_id": "ibge-nova-cesta-2027",
+      "natureza": "oficial",
+      "obs": "A nova cesta entra a partir de janeiro/2027, um mês por vez no acumulado de 12 meses",
+      "parametro": "vigencia_nova_cesta",
+      "valor": "2027-01"
+    },
+    {
+      "fonte_id": "analise-lote-16-12",
+      "natureza": "estimativa_editavel",
+      "obs": "Aluguel mensal do exemplo de referência; editável na demo",
+      "parametro": "aluguel_exemplo",
+      "valor": "2000"
+    },
+    {
+      "fonte_id": "fgv-ivar-dez-2026",
+      "natureza": "estimativa_editavel",
+      "obs": "Premissa editável da projeção da cesta (padrão: IVAR de dezembro/2026); não é previsão",
+      "parametro": "variacao_aluguel_anual_assumida_pct",
+      "valor": "4.68"
+    }
+  ],
+  "projecao_nova_cesta_2027": [
+    {
+      "contribuicao_extra_pp": 0.0031,
+      "mes": "2027-01",
+      "meses_cesta_nova_no_acumulado": 1,
+      "peso_efetivo_aluguel_pct": 3.9158
+    },
+    {
+      "contribuicao_extra_pp": 0.0062,
+      "mes": "2027-02",
+      "meses_cesta_nova_no_acumulado": 2,
+      "peso_efetivo_aluguel_pct": 3.9817
+    },
+    {
+      "contribuicao_extra_pp": 0.0092,
+      "mes": "2027-03",
+      "meses_cesta_nova_no_acumulado": 3,
+      "peso_efetivo_aluguel_pct": 4.0475
+    },
+    {
+      "contribuicao_extra_pp": 0.0123,
+      "mes": "2027-04",
+      "meses_cesta_nova_no_acumulado": 4,
+      "peso_efetivo_aluguel_pct": 4.1133
+    },
+    {
+      "contribuicao_extra_pp": 0.0154,
+      "mes": "2027-05",
+      "meses_cesta_nova_no_acumulado": 5,
+      "peso_efetivo_aluguel_pct": 4.1792
+    },
+    {
+      "contribuicao_extra_pp": 0.0185,
+      "mes": "2027-06",
+      "meses_cesta_nova_no_acumulado": 6,
+      "peso_efetivo_aluguel_pct": 4.245
+    },
+    {
+      "contribuicao_extra_pp": 0.0216,
+      "mes": "2027-07",
+      "meses_cesta_nova_no_acumulado": 7,
+      "peso_efetivo_aluguel_pct": 4.3108
+    },
+    {
+      "contribuicao_extra_pp": 0.0246,
+      "mes": "2027-08",
+      "meses_cesta_nova_no_acumulado": 8,
+      "peso_efetivo_aluguel_pct": 4.3767
+    },
+    {
+      "contribuicao_extra_pp": 0.0277,
+      "mes": "2027-09",
+      "meses_cesta_nova_no_acumulado": 9,
+      "peso_efetivo_aluguel_pct": 4.4425
+    },
+    {
+      "contribuicao_extra_pp": 0.0308,
+      "mes": "2027-10",
+      "meses_cesta_nova_no_acumulado": 10,
+      "peso_efetivo_aluguel_pct": 4.5083
+    },
+    {
+      "contribuicao_extra_pp": 0.0339,
+      "mes": "2027-11",
+      "meses_cesta_nova_no_acumulado": 11,
+      "peso_efetivo_aluguel_pct": 4.5742
+    },
+    {
+      "contribuicao_extra_pp": 0.037,
+      "mes": "2027-12",
+      "meses_cesta_nova_no_acumulado": 12,
+      "peso_efetivo_aluguel_pct": 4.64
+    }
+  ],
+  "series": [
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IGP-M",
+      "mes_aniversario": "2026-01",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IPCA",
+      "mes_aniversario": "2026-01",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IVAR",
+      "mes_aniversario": "2026-01",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IGP-M",
+      "mes_aniversario": "2026-02",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IPCA",
+      "mes_aniversario": "2026-02",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IVAR",
+      "mes_aniversario": "2026-02",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IGP-M",
+      "mes_aniversario": "2026-03",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IPCA",
+      "mes_aniversario": "2026-03",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IVAR",
+      "mes_aniversario": "2026-03",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IGP-M",
+      "mes_aniversario": "2026-04",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IPCA",
+      "mes_aniversario": "2026-04",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IVAR",
+      "mes_aniversario": "2026-04",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IGP-M",
+      "mes_aniversario": "2026-05",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IPCA",
+      "mes_aniversario": "2026-05",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IVAR",
+      "mes_aniversario": "2026-05",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IGP-M",
+      "mes_aniversario": "2026-06",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IPCA",
+      "mes_aniversario": "2026-06",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IVAR",
+      "mes_aniversario": "2026-06",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IGP-M",
+      "mes_aniversario": "2026-07",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IPCA",
+      "mes_aniversario": "2026-07",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IVAR",
+      "mes_aniversario": "2026-07",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IGP-M",
+      "mes_aniversario": "2026-08",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IPCA",
+      "mes_aniversario": "2026-08",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IVAR",
+      "mes_aniversario": "2026-08",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IGP-M",
+      "mes_aniversario": "2026-09",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IPCA",
+      "mes_aniversario": "2026-09",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IVAR",
+      "mes_aniversario": "2026-09",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IGP-M",
+      "mes_aniversario": "2026-10",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IPCA",
+      "mes_aniversario": "2026-10",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IVAR",
+      "mes_aniversario": "2026-10",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IGP-M",
+      "mes_aniversario": "2026-11",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IPCA",
+      "mes_aniversario": "2026-11",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "",
+      "data_fonte": "",
+      "fonte_id": "",
+      "indice": "IVAR",
+      "mes_aniversario": "2026-11",
+      "natureza": "a_verificar_editavel",
+      "obs": "Sem fonte oficial registrada neste dataset: preencha na demo ou no CSV com o acumulado oficial do mês antes de usar; nunca trate valor digitado como oficial"
+    },
+    {
+      "acumulado_12m_pct": "6.26",
+      "data_fonte": "2026-11-27",
+      "fonte_id": "fgv-igpm-dez-2026",
+      "indice": "IGP-M",
+      "mes_aniversario": "2026-12",
+      "natureza": "oficial",
+      "obs": "Acumulado de 12 meses aplicável ao aniversário de dezembro/2026; fonte e data da divulgação registrados"
+    },
+    {
+      "acumulado_12m_pct": "4.82",
+      "data_fonte": "2026-12-11",
+      "fonte_id": "ibge-ipca-dez-2026",
+      "indice": "IPCA",
+      "mes_aniversario": "2026-12",
+      "natureza": "oficial",
+      "obs": "Acumulado de 12 meses aplicável ao aniversário de dezembro/2026; fonte e data da divulgação registrados"
+    },
+    {
+      "acumulado_12m_pct": "4.68",
+      "data_fonte": "2026-12-14",
+      "fonte_id": "fgv-ivar-dez-2026",
+      "indice": "IVAR",
+      "mes_aniversario": "2026-12",
+      "natureza": "oficial",
+      "obs": "Acumulado de 12 meses aplicável ao aniversário de dezembro/2026; fonte e data da divulgação registrados"
+    }
+  ],
+  "simulacoes": [
+    {
+      "aluguel_mensal": 900.0,
+      "aumento_mensal_igpm": 56.34,
+      "aumento_mensal_ipca": 43.38,
+      "aumento_mensal_ivar": 42.12,
+      "diferenca_igpm_ipca_12_meses": 155.52,
+      "diferenca_igpm_ipca_mensal": 12.96,
+      "maior_indice": "IGP-M",
+      "menor_indice": "IVAR",
+      "mes_aniversario": "2026-12",
+      "natureza": "sintetico",
+      "novo_aluguel_igpm": 956.34,
+      "novo_aluguel_ipca": 943.38,
+      "novo_aluguel_ivar": 942.12,
+      "rotulo": "aluguel-900"
+    },
+    {
+      "aluguel_mensal": 1200.0,
+      "aumento_mensal_igpm": 75.12,
+      "aumento_mensal_ipca": 57.84,
+      "aumento_mensal_ivar": 56.16,
+      "diferenca_igpm_ipca_12_meses": 207.36,
+      "diferenca_igpm_ipca_mensal": 17.28,
+      "maior_indice": "IGP-M",
+      "menor_indice": "IVAR",
+      "mes_aniversario": "2026-12",
+      "natureza": "sintetico",
+      "novo_aluguel_igpm": 1275.12,
+      "novo_aluguel_ipca": 1257.84,
+      "novo_aluguel_ivar": 1256.16,
+      "rotulo": "aluguel-1200"
+    },
+    {
+      "aluguel_mensal": 1500.0,
+      "aumento_mensal_igpm": 93.9,
+      "aumento_mensal_ipca": 72.3,
+      "aumento_mensal_ivar": 70.2,
+      "diferenca_igpm_ipca_12_meses": 259.2,
+      "diferenca_igpm_ipca_mensal": 21.6,
+      "maior_indice": "IGP-M",
+      "menor_indice": "IVAR",
+      "mes_aniversario": "2026-12",
+      "natureza": "sintetico",
+      "novo_aluguel_igpm": 1593.9,
+      "novo_aluguel_ipca": 1572.3,
+      "novo_aluguel_ivar": 1570.2,
+      "rotulo": "aluguel-1500"
+    },
+    {
+      "aluguel_mensal": 2000.0,
+      "aumento_mensal_igpm": 125.2,
+      "aumento_mensal_ipca": 96.4,
+      "aumento_mensal_ivar": 93.6,
+      "diferenca_igpm_ipca_12_meses": 345.6,
+      "diferenca_igpm_ipca_mensal": 28.8,
+      "maior_indice": "IGP-M",
+      "menor_indice": "IVAR",
+      "mes_aniversario": "2026-12",
+      "natureza": "sintetico",
+      "novo_aluguel_igpm": 2125.2,
+      "novo_aluguel_ipca": 2096.4,
+      "novo_aluguel_ivar": 2093.6,
+      "rotulo": "aluguel-2000-exemplo"
+    },
+    {
+      "aluguel_mensal": 2200.0,
+      "aumento_mensal_igpm": 137.72,
+      "aumento_mensal_ipca": 106.04,
+      "aumento_mensal_ivar": 102.96,
+      "diferenca_igpm_ipca_12_meses": 380.16,
+      "diferenca_igpm_ipca_mensal": 31.68,
+      "maior_indice": "IGP-M",
+      "menor_indice": "IVAR",
+      "mes_aniversario": "2026-12",
+      "natureza": "sintetico",
+      "novo_aluguel_igpm": 2337.72,
+      "novo_aluguel_ipca": 2306.04,
+      "novo_aluguel_ivar": 2302.96,
+      "rotulo": "aluguel-2200"
+    },
+    {
+      "aluguel_mensal": 2800.0,
+      "aumento_mensal_igpm": 175.28,
+      "aumento_mensal_ipca": 134.96,
+      "aumento_mensal_ivar": 131.04,
+      "diferenca_igpm_ipca_12_meses": 483.84,
+      "diferenca_igpm_ipca_mensal": 40.32,
+      "maior_indice": "IGP-M",
+      "menor_indice": "IVAR",
+      "mes_aniversario": "2026-12",
+      "natureza": "sintetico",
+      "novo_aluguel_igpm": 2975.28,
+      "novo_aluguel_ipca": 2934.96,
+      "novo_aluguel_ivar": 2931.04,
+      "rotulo": "aluguel-2800"
+    },
+    {
+      "aluguel_mensal": 3500.0,
+      "aumento_mensal_igpm": 219.1,
+      "aumento_mensal_ipca": 168.7,
+      "aumento_mensal_ivar": 163.8,
+      "diferenca_igpm_ipca_12_meses": 604.8,
+      "diferenca_igpm_ipca_mensal": 50.4,
+      "maior_indice": "IGP-M",
+      "menor_indice": "IVAR",
+      "mes_aniversario": "2026-12",
+      "natureza": "sintetico",
+      "novo_aluguel_igpm": 3719.1,
+      "novo_aluguel_ipca": 3668.7,
+      "novo_aluguel_ivar": 3663.8,
+      "rotulo": "aluguel-3500"
+    },
+    {
+      "aluguel_mensal": 4200.0,
+      "aumento_mensal_igpm": 262.92,
+      "aumento_mensal_ipca": 202.44,
+      "aumento_mensal_ivar": 196.56,
+      "diferenca_igpm_ipca_12_meses": 725.76,
+      "diferenca_igpm_ipca_mensal": 60.48,
+      "maior_indice": "IGP-M",
+      "menor_indice": "IVAR",
+      "mes_aniversario": "2026-12",
+      "natureza": "sintetico",
+      "novo_aluguel_igpm": 4462.92,
+      "novo_aluguel_ipca": 4402.44,
+      "novo_aluguel_ivar": 4396.56,
+      "rotulo": "aluguel-4200"
+    },
+    {
+      "aluguel_mensal": 5000.0,
+      "aumento_mensal_igpm": 313.0,
+      "aumento_mensal_ipca": 241.0,
+      "aumento_mensal_ivar": 234.0,
+      "diferenca_igpm_ipca_12_meses": 864.0,
+      "diferenca_igpm_ipca_mensal": 72.0,
+      "maior_indice": "IGP-M",
+      "menor_indice": "IVAR",
+      "mes_aniversario": "2026-12",
+      "natureza": "sintetico",
+      "novo_aluguel_igpm": 5313.0,
+      "novo_aluguel_ipca": 5241.0,
+      "novo_aluguel_ivar": 5234.0,
+      "rotulo": "aluguel-5000"
+    },
+    {
+      "aluguel_mensal": 6000.0,
+      "aumento_mensal_igpm": 375.6,
+      "aumento_mensal_ipca": 289.2,
+      "aumento_mensal_ivar": 280.8,
+      "diferenca_igpm_ipca_12_meses": 1036.8,
+      "diferenca_igpm_ipca_mensal": 86.4,
+      "maior_indice": "IGP-M",
+      "menor_indice": "IVAR",
+      "mes_aniversario": "2026-12",
+      "natureza": "sintetico",
+      "novo_aluguel_igpm": 6375.6,
+      "novo_aluguel_ipca": 6289.2,
+      "novo_aluguel_ivar": 6280.8,
+      "rotulo": "aluguel-6000"
+    },
+    {
+      "aluguel_mensal": 7500.0,
+      "aumento_mensal_igpm": 469.5,
+      "aumento_mensal_ipca": 361.5,
+      "aumento_mensal_ivar": 351.0,
+      "diferenca_igpm_ipca_12_meses": 1296.0,
+      "diferenca_igpm_ipca_mensal": 108.0,
+      "maior_indice": "IGP-M",
+      "menor_indice": "IVAR",
+      "mes_aniversario": "2026-12",
+      "natureza": "sintetico",
+      "novo_aluguel_igpm": 7969.5,
+      "novo_aluguel_ipca": 7861.5,
+      "novo_aluguel_ivar": 7851.0,
+      "rotulo": "aluguel-7500"
+    },
+    {
+      "aluguel_mensal": 10000.0,
+      "aumento_mensal_igpm": 626.0,
+      "aumento_mensal_ipca": 482.0,
+      "aumento_mensal_ivar": 468.0,
+      "diferenca_igpm_ipca_12_meses": 1728.0,
+      "diferenca_igpm_ipca_mensal": 144.0,
+      "maior_indice": "IGP-M",
+      "menor_indice": "IVAR",
+      "mes_aniversario": "2026-12",
+      "natureza": "sintetico",
+      "novo_aluguel_igpm": 10626.0,
+      "novo_aluguel_ipca": 10482.0,
+      "novo_aluguel_ivar": 10468.0,
+      "rotulo": "aluguel-10000"
+    }
+  ],
+  "versao": "1.0.0"
+}

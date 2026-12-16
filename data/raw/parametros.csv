@@ -1,0 +1,6 @@
+parametro,valor,natureza,fonte_id,obs
+peso_aluguel_cesta_atual_pct,3.85,oficial,ibge-nova-cesta-2027,Peso do aluguel na cesta do IPCA antes da nova estrutura
+peso_aluguel_nova_cesta_pct,4.64,oficial,ibge-nova-cesta-2027,Peso do aluguel na nova cesta do IPCA
+vigencia_nova_cesta,2027-01,oficial,ibge-nova-cesta-2027,"A nova cesta entra a partir de janeiro/2027, um mês por vez no acumulado de 12 meses"
+aluguel_exemplo,2000,estimativa_editavel,analise-lote-16-12,Aluguel mensal do exemplo de referência; editável na demo
+variacao_aluguel_anual_assumida_pct,4.68,estimativa_editavel,fgv-ivar-dez-2026,Premissa editável da projeção da cesta (padrão: IVAR de dezembro/2026); não é previsão

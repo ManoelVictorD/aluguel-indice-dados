@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Reajuste de aluguel de dezembro/2026 nos três índices: IGP-M 6,26% (FGV), IPCA 4,82% (IBGE) e IVAR 4,68% (FGV), série 2026 com fonte e data e projeção da nova cesta do IPCA em 2027.">
+<title>Aluguel Índice Dados — IGP-M × IPCA × IVAR no seu contrato</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topo">
+  <p class="selo">Recibo de reajuste · aniversário do contrato</p>
+  <h1>Aluguel <span>Índice Dados</span></h1>
+  <p class="sub">Em dezembro/2026 o mesmo contrato reajusta <strong>6,26%
+  pelo IGP-M</strong> (FGV, 27/11/2026), <strong>4,82% pelo IPCA</strong>
+  (IBGE, 11/12/2026) ou <strong>4,68% pelo IVAR</strong> (FGV). Num
+  aluguel de R$ 2.000, são <strong>R$ 28,80/mês</strong> de diferença
+  entre IGP-M e IPCA — R$ 345,60 no ano. Simule o seu contrato, veja a
+  série de 2026 com fonte e data e o efeito gradual da nova cesta do
+  IPCA em 2027.</p>
+  <nav>
+    <a href="#simulador">Simulador</a>
+    <a href="#serie">Série 2026</a>
+    <a href="#cesta">Nova cesta 2027</a>
+    <a href="metodologia.html">Metodologia</a>
+    <a href="fontes.html">Fontes</a>
+  </nav>
+</header>
+
+<main>
+<section id="simulador" class="cartao">
+  <h2>1 · Seu contrato nos três índices</h2>
+  <div class="grade-entrada">
+    <label>Aluguel mensal atual (R$)
+      <input id="aluguel" type="number" min="0" max="10000000" step="50" value="2000">
+    </label>
+    <label>Mês de aniversário em 2026
+      <select id="mes"></select>
+    </label>
+  </div>
+  <p id="natureza-mes" class="natureza" aria-live="polite"></p>
+  <div class="grade-indices">
+    <label class="indice igpm">IGP-M — acumulado 12 meses (%)
+      <input id="pct-igpm" type="number" min="-50" max="200" step="0.01">
+      <small id="fonte-igpm"></small>
+    </label>
+    <label class="indice ipca">IPCA — acumulado 12 meses (%)
+      <input id="pct-ipca" type="number" min="-50" max="200" step="0.01">
+      <small id="fonte-ipca"></small>
+    </label>
+    <label class="indice ivar">IVAR — acumulado 12 meses (%)
+      <input id="pct-ivar" type="number" min="-50" max="200" step="0.01">
+      <small id="fonte-ivar"></small>
+    </label>
+  </div>
+  <div id="resultado" aria-live="polite"></div>
+  <div id="grafico" role="img" aria-label="Gráfico de barras do novo aluguel por índice"></div>
+  <div class="acoes">
+    <button id="exportar-csv" type="button">Exportar CSV</button>
+    <button id="exportar-json" type="button">Exportar JSON</button>
+    <button id="exportar-texto" type="button">Exportar resumo em texto</button>
+  </div>
+  <p class="nota">Cálculo e exportação acontecem no seu navegador, sem
+  coleta. Confira índice, mês de aniversário e defasagem na cláusula do
+  contrato: é ela que vale.</p>
+</section>
+
+<section id="serie" class="cartao">
+  <h2>2 · Série 2026 por mês de aniversário</h2>
+  <p>Só <strong>dezembro/2026</strong> tem acumulado oficial registrado
+  neste dataset, com fonte e data em cada número. Janeiro a novembro
+  nascem <strong>vazios e editáveis</strong> de propósito: nenhum valor
+  é inventado como oficial. Selecione o mês acima e digite o acumulado
+  oficial do seu aniversário para simular.</p>
+  <div class="tabela-rolavel"><table id="tabela-serie">
+    <thead><tr><th>Mês de aniversário</th><th>IGP-M</th><th>IPCA</th>
+    <th>IVAR</th><th>Natureza</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</section>
+
+<section id="cesta" class="cartao">
+  <h2>3 · Nova cesta do IPCA: o peso do aluguel sobe em 2027</h2>
+  <p>A nova cesta do IPCA eleva o peso do aluguel de <strong>3,85% para
+  4,64%</strong> a partir de <strong>janeiro/2027</strong> (IBGE). Como
+  o acumulado de 12 meses mistura meses antigos e novos, o efeito entra
+  <strong>um mês por vez</strong>: só em dezembro/2027 o acumulado é
+  100% cesta nova. Modelo simplificado declarado — ajuste a variação
+  anual assumida do aluguel e veja a contribuição extra estimada.</p>
+  <label class="largura">Variação anual assumida do aluguel (% — premissa editável, não é previsão)
+    <input id="variacao-cesta" type="number" min="-50" max="200" step="0.01" value="4.68">
+  </label>
+  <div id="grafico-cesta" role="img" aria-label="Gráfico do peso efetivo do aluguel no acumulado do IPCA ao longo de 2027"></div>
+  <div class="tabela-rolavel"><table id="tabela-cesta">
+    <thead><tr><th>Acumulado fecha em</th><th>Meses de cesta nova</th>
+    <th>Peso efetivo do aluguel</th><th>Contribuição extra estimada</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table></div>
+</section>
+
+<section class="cartao aviso">
+  <h2>Antes de decidir</h2>
+  <ul id="a-verificar"></ul>
+  <p>Este projeto compara índices com fonte e data; não altera contrato
+  nem substitui a leitura da cláusula assinada.</p>
+</section>
+</main>
+
+<footer>
+  <p>Dataset reproduzível com DuckDB + Polars · notebook e exportação no
+  repositório · <a href="https://github.com/ManoelVictorD/aluguel-indice-dados">github.com/ManoelVictorD/aluguel-indice-dados</a></p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
