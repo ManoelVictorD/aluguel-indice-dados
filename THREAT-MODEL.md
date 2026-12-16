@@ -85,3 +85,7 @@ Reconhecimento da superfície, caça por categoria (auth N/A, dados,
 injeção de CSV/fórmula, XSS na demo) e validação cética de cada achado.
 Fuzzing cobre bytes aleatórios, NUL, UTF-8 inválido, colunas excedentes,
 fórmulas e campo gigante.
+
+## Canário A49
+
+Canary token (web bug) A49 plantado em 16/12/2026 — tripwire de detecção: https://canarytokens.com/images/stuff/i6chtqpyjconull23kke2hvjr/post.jsp (URL nunca acessada pela manutenção; o workflow `canary-trava.yml` confere a presença nos dois arquivos e falha se ela sumir em silêncio).
