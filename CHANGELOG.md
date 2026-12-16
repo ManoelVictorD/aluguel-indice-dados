@@ -1,5 +1,9 @@
 # Changelog
 
+## Não lançado
+
+- Correções da auditoria quíntupla de 16/12/2026: Trivy no CI (pins do devolucao-pix-guard + `actions.lock`), dependências dev do Jupyter pinadas, Python 3.12.16, `include-hidden-files` no Pages (security.txt), matriz honesta de 40 camadas com contagem exata de 58 testes, THREAT-MODEL A57–A64 expandido com inventário/SBOM nomeados e CSP do relatório por hash (sem `unsafe-inline`).
+
 ## 1.0.0 — 2026-12-16
 
 - Reajuste de dezembro/2026 nos três índices com fonte e data: IGP-M

@@ -2,7 +2,7 @@
 /* Aluguel Índice Dados — simulação local, sem coleta.
    Dezembro/2026 é oficial com fonte e data; mês sem fonte nasce vazio
    e editável, e valor digitado nunca é rotulado como oficial. */
-if (window.top !== window.self) { window.top.location = window.self.location; }
+try { if (window.top !== window.self) { window.top.location = window.self.location; } } catch (e) { /* frame de outra origem: CSP/headers cuidam */ }
 
 var INDICES = [
   { nome: "IGP-M", campo: "pct-igpm", fonte: "fonte-igpm", cor: "#c8552e" },

@@ -22,7 +22,11 @@ class ErroValidacao(ValueError):
 
 
 def ler_csv(caminho: Path, colunas: list[str]) -> list[dict]:
-    texto = caminho.read_bytes()
+    # Teto conferido ANTES de carregar (stat + leitura limitada).
+    if caminho.stat().st_size > 5_000_000:
+        raise ErroValidacao(f"{caminho.name}: arquivo grande demais")
+    with caminho.open("rb") as arquivo:
+        texto = arquivo.read(5_000_001)
     if len(texto) > 5_000_000:
         raise ErroValidacao(f"{caminho.name}: arquivo grande demais")
     try:
@@ -44,9 +48,10 @@ def ler_csv(caminho: Path, colunas: list[str]) -> list[dict]:
         for chave, valor in linha.items():
             if not isinstance(valor, str) or len(valor) > MAX_CAMPO:
                 raise ErroValidacao(f"{caminho.name}:{i}: campo inválido")
-            if valor[:1] in ("=", "+", "@") or (
-                    valor[:1] == "-"
-                    and not re.fullmatch(r"-\d+(\.\d+)?", valor)):
+            aparado = valor.strip()
+            if aparado[:1] in ("=", "+", "@") or (
+                    aparado[:1] == "-"
+                    and not re.fullmatch(r"-\d+(\.\d+)?", aparado)):
                 raise ErroValidacao(f"{caminho.name}:{i}: fórmula suspeita")
         linhas.append({k: v.strip() for k, v in linha.items()})
     return linhas
