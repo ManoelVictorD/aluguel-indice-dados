@@ -131,11 +131,7 @@ pip-audit, CodeQL, dependency review, SBOM, zizmor, TruffleHog com
 verificação, ZAP baseline, Scorecard e monitoramento de uptime —
 actions fixadas por SHA com `actions.lock`.
 
-> Canário A49: criação tentada em 16/12/2026 (uma tentativa); a rota
-> não retornou token no ambiente de construção. Nenhuma URL de canário
-> foi inventada ou acessada. O workflow `canary-trava.yml` já está
-> instalado e falha até o plantio (README + THREAT-MODEL) em commit
-> próprio quando a rota responder — exceção declarada, não silêncio.
+- **Canary token (A49) plantado em 16/12/2026:** https://70mx501to7ra8awts9ogzmkcs.canarytokens.com/ — tripwire de detecção (web bug, memo conforme o repositório); se alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca acessada por nós; a trava `canary-trava` confere a presença aqui e no THREAT-MODEL sem acessar a URL.
 
 ## Licença
 

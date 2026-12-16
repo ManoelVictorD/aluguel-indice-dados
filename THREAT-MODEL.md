@@ -27,7 +27,7 @@
 | A06 Vulnerable Components | Dependências/actions | pip-audit, Trivy, Dependabot com cooldown, Socket, SBOM, SHA pins + actions.lock, Scorecard |
 | A07 Auth Failures | N/A | Sem autenticação |
 | A08 Software/Data Integrity | Build adulterado | CI reconstrói e compara `metricas.json`; hashes SHA-256 dos CSVs brutos |
-| A49 canary | Criação tentada em 16/12/2026 (uma tentativa); rota não retornou token | Ressalva registrada; `canary-trava.yml` instalado e falhando até o plantio da URL https aqui e no README; nunca acessar a URL |
+| A49 canary | Plantado em 16/12/2026: https://70mx501to7ra8awts9ogzmkcs.canarytokens.com/ | `canary-trava.yml` confere a URL https aqui e no README; nunca acessar a URL |
 | A10 SSRF | N/A | Nenhuma requisição a partir de entrada do usuário |
 
 ## Cobertura A57–A64
@@ -37,8 +37,7 @@
   CSV/fórmula (inclusive espaço líder, rejeitado), XSS na demo
   (textContent, sem innerHTML), série oficial inventada (trava
   fonte+data), dependência comprometida e action adulterada. Gap
-  nomeado: canário A49 pendente de plantio (ressalva acima), sem
-  cobertura absoluta declarada.
+  nomeado sem cobertura absoluta declarada; canário A49 plantado em 16/12/2026 (acima).
 - **A58 — ASVS por risco:** nível proporcional a demo estática sem
   dados pessoais: validação de entrada dos CSVs, codificação de saída
   (escape/neutralização de fórmula) e integridade do dataset são os
