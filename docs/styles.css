@@ -89,3 +89,10 @@ footer {
   text-align: center; color: #5a6650;
 }
 @media (max-width: 560px) { .cartao { padding: 1rem; } }
+
+/* Personalidade onda 3 (16/12/2026): contrato de locação — direção própria, fora do esqueleto repetido. */
+body{background-image:repeating-linear-gradient(180deg,transparent 0 27px,#713f1218 27px 28px)}
+h1,h2{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.02em}
+section,article,.card,.cartao{border-radius:4px}
+button,.botao{border-radius:4px}
+header{border-bottom:4px solid #713f12}
