@@ -3,7 +3,11 @@
 Mutantes nomeados em copias temporarias; a suite alvo mata cada um.
 thresholds break = 100 (nenhum mutante vivo). Repo nao e tocado."""
 
-import os, shutil, subprocess, sys, tempfile
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 THRESHOLDS = {"break": 100}
@@ -55,8 +59,8 @@ def main():
                 return 2
             open(alvo, "w", encoding="utf-8").write(fonte.replace(original, mutado, 1))
             env = dict(os.environ, PYTHONPATH=os.path.join(tmp, "src"))
-            proc = subprocess.run(
-                TEST_CMD,  # noqa: S603 - comando fixo da suite, sem shell
+            proc = subprocess.run(  # noqa: S603 — comando fixo da suíte, sem shell
+                TEST_CMD,
                 cwd=tmp,
                 capture_output=True,
                 text=True,

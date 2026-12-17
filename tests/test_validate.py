@@ -25,7 +25,7 @@ def _trocar(raw, arquivo, velho, novo):
 def test_dataset_valido(raw):
     dados = validar_tudo(raw)
     assert len(dados["series.csv"]) == 36
-    oficiais = [l for l in dados["series.csv"] if l["natureza"] == "oficial"]
+    oficiais = [linha for linha in dados["series.csv"] if linha["natureza"] == "oficial"]
     assert len(oficiais) == 3
 
 

@@ -47,6 +47,7 @@ def test_frescor_dados():
 
 def test_mutantes_finance():
     import pytest
+
     from aluguel_indice_dados.finance import reajuste
 
     r = reajuste(2000, 5)

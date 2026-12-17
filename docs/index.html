@@ -29,6 +29,7 @@
 </header>
 
 <main>
+<div id="estado-carregando" class="estado-carregando" role="status" aria-busy="true">Carregando dados…</div>
 <section id="simulador" class="cartao">
   <h2>1 · Seu contrato nos três índices</h2>
   <div class="grade-entrada">
@@ -73,7 +74,7 @@
   nascem <strong>vazios e editáveis</strong> de propósito: nenhum valor
   é inventado como oficial. Selecione o mês acima e digite o acumulado
   oficial do seu aniversário para simular.</p>
-  <div class="tabela-rolavel"><table id="tabela-serie">
+  <div class="tabela-rolavel" tabindex="0" role="region" aria-label="Tabela da série de índices (rolável)"><table id="tabela-serie">
     <thead><tr><th>Mês de aniversário</th><th>IGP-M</th><th>IPCA</th>
     <th>IVAR</th><th>Natureza</th></tr></thead>
     <tbody></tbody>
@@ -92,7 +93,7 @@
     <input id="variacao-cesta" type="number" min="-50" max="200" step="0.01" value="4.68">
   </label>
   <div id="grafico-cesta" role="img" aria-label="Gráfico do peso efetivo do aluguel no acumulado do IPCA ao longo de 2027"></div>
-  <div class="tabela-rolavel"><table id="tabela-cesta">
+  <div class="tabela-rolavel" tabindex="0" role="region" aria-label="Tabela da cesta do IPCA (rolável)"><table id="tabela-cesta">
     <thead><tr><th>Acumulado fecha em</th><th>Meses de cesta nova</th>
     <th>Peso efetivo do aluguel</th><th>Contribuição extra estimada</th>
     </tr></thead>

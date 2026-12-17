@@ -1,8 +1,5 @@
 import random
 import string
-from pathlib import Path
-
-import pytest
 
 from aluguel_indice_dados.validate import ErroValidacao, ler_csv
 

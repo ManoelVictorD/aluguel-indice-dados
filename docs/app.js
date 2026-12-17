@@ -293,6 +293,10 @@ function desenharCesta() {
 
 function listaAVerificar() {
   var ul = el("a-verificar");
+  if (!(DADOS.a_verificar || []).length) {
+    ul.appendChild(texto("li", "Nenhum item a verificar no dataset atual.", "estado-vazio"));
+    return;
+  }
   (DADOS.a_verificar || []).forEach(function (item) {
     ul.appendChild(texto("li", item.item + " — " + item.motivo +
       " (" + item.status + ")."));
@@ -313,3 +317,20 @@ el("variacao-cesta").addEventListener("input", desenharCesta);
 el("exportar-csv").addEventListener("click", function () { exportar("csv"); });
 el("exportar-json").addEventListener("click", function () { exportar("json"); });
 el("exportar-texto").addEventListener("click", function () { exportar("texto"); });
+
+/* Estados (A95): carregando sai após montar; dataset ausente vira erro
+   com recuperação (recarregar), nunca página muda. */
+(function estadosUi() {
+  var carregando = el("estado-carregando");
+  if (carregando) { carregando.remove(); }
+  if (!DADOS.series || !DADOS.series.length) {
+    var erro = texto("div", "", "estado-erro");
+    erro.setAttribute("role", "alert");
+    erro.appendChild(texto("p", "Não foi possível carregar o dataset de índices. Recarregue a página para tentar de novo."));
+    var btn = texto("button", "Recarregar");
+    btn.type = "button";
+    btn.addEventListener("click", function () { window.location.reload(); });
+    erro.appendChild(btn);
+    document.querySelector("main").prepend(erro);
+  }
+})();

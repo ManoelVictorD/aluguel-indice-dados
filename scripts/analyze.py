@@ -2,8 +2,10 @@
 """Cross-engine DuckDB x Polars sobre metricas.json."""
 import json
 from pathlib import Path
+
 import duckdb
 import polars as pl
+
 RAIZ = Path(__file__).resolve().parents[1]
 m = json.loads((RAIZ / "data/processed/metricas.json").read_text("utf-8"))
 df = pl.DataFrame(m["simulacoes"])

@@ -3,8 +3,14 @@ import json
 import pytest
 
 from aluguel_indice_dados.finance import (
-    DEZEMBRO_2026, comparar_indices, exportar_csv, exportar_json,
-    exportar_texto, projecao_nova_cesta, reajuste)
+    DEZEMBRO_2026,
+    comparar_indices,
+    exportar_csv,
+    exportar_json,
+    exportar_texto,
+    projecao_nova_cesta,
+    reajuste,
+)
 
 
 def test_exemplo_2000_igpm():

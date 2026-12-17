@@ -12,8 +12,7 @@ import json
 from pathlib import Path
 
 from . import __version__
-from .finance import (DEZEMBRO_2026, INDICES, comparar_indices,
-                      projecao_nova_cesta)
+from .finance import DEZEMBRO_2026, INDICES, comparar_indices, projecao_nova_cesta
 from .validate import validar_tudo
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -108,7 +107,7 @@ def build(gerado_em: str = "2026-12-16") -> dict:
         # literal SQL (aspa simples duplicada) — nunca interpolação crua.
         caminho_sql = str(RAW / (nome + ".csv")).replace("'", "''")
         con.execute(
-            f"CREATE TABLE {nome} AS SELECT * FROM "
+            f"CREATE TABLE {nome} AS SELECT * FROM "  # noqa: S608 — nome só da tupla fixa, caminho escapado acima
             f"read_csv_auto('{caminho_sql}', header=true)")
     con.close()
 

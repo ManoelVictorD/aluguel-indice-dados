@@ -45,7 +45,7 @@ def ler_csv(caminho: Path, colunas: list[str]) -> list[dict]:
             raise ErroValidacao(f"{caminho.name}: linhas demais")
         if None in linha:
             raise ErroValidacao(f"{caminho.name}:{i}: colunas excedentes")
-        for chave, valor in linha.items():
+        for _chave, valor in linha.items():
             if not isinstance(valor, str) or len(valor) > MAX_CAMPO:
                 raise ErroValidacao(f"{caminho.name}:{i}: campo inválido")
             aparado = valor.strip()
@@ -128,8 +128,8 @@ def validar_series(linhas: list[dict], fontes: dict) -> list[dict]:
     esperado = {(f"2026-{m:02d}", i) for m in range(1, 13) for i in INDICES}
     if vistos != esperado:
         raise ErroValidacao("grade 2026 incompleta: 12 meses x 3 índices")
-    oficiais = [l for l in linhas if l["natureza"] == "oficial"]
-    if {(l["mes_aniversario"], l["indice"]) for l in oficiais} != {
+    oficiais = [linha for linha in linhas if linha["natureza"] == "oficial"]
+    if {(linha["mes_aniversario"], linha["indice"]) for linha in oficiais} != {
             ("2026-12", i) for i in INDICES}:
         raise ErroValidacao(
             "só dezembro/2026 tem acumulado oficial registrado neste dataset")
@@ -203,7 +203,7 @@ COLUNAS = {
 
 
 def validar_tudo(raw: Path) -> dict:
-    dados = {nome: ler_csv(raw / nome, cols) for nome, cols in COLUNAS.items()}
+    dados: dict = {nome: ler_csv(raw / nome, cols) for nome, cols in COLUNAS.items()}
     fontes = validar_fontes(dados["fontes.csv"])
     validar_series(dados["series.csv"], fontes)
     validar_parametros(dados["parametros.csv"], fontes)

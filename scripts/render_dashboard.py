@@ -2,6 +2,7 @@
 """Gera docs/data.js a partir de metricas.json."""
 import json
 from pathlib import Path
+
 RAIZ = Path(__file__).resolve().parents[1]
 m = json.loads((RAIZ / "data/processed/metricas.json").read_text("utf-8"))
 payload = {k: m[k] for k in ("versao", "gerado_em", "dezembro_2026_oficial", "agregados", "simulacoes", "series", "projecao_nova_cesta_2027", "parametros", "fontes", "a_verificar")}

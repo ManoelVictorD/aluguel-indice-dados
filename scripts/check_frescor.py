@@ -2,7 +2,8 @@
 """check_frescor.py — onda 6: dado vencido falha agendado, sem push.
 data/raw/manifest.json gerado_em >90 dias = re-curar nas fontes."""
 
-import json, sys
+import json
+import sys
 from datetime import date
 from pathlib import Path
 

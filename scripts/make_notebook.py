@@ -2,6 +2,7 @@
 """Gera notebooks/aluguel-indice-dados.ipynb executável (stdlib + pacote)."""
 import json
 from pathlib import Path
+
 RAIZ = Path(__file__).resolve().parents[1]
 def md(s): return {"cell_type": "markdown", "metadata": {}, "source": s}
 def code(s): return {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": s}
