@@ -58,7 +58,7 @@ def _cross_check(simulacoes: list[dict], dados: dict) -> dict:
         "SELECT (SELECT max(diferenca_igpm_ipca_mensal) FROM sim), "
         "(SELECT count(*) FROM sim WHERE menor_indice = 'IVAR')"
     ).fetchall()[0]
-    if abs(float(df["diferenca_igpm_ipca_mensal"].max())
+    if abs(float(str(df["diferenca_igpm_ipca_mensal"].max()))
            - maior_dif_duck) > 1e-9:
         raise RuntimeError("DuckDB e Polars divergem na maior diferença")
     n_ivar_menor_pl = int(df.filter(pl.col("menor_indice") == "IVAR").height)

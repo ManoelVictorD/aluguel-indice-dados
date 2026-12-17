@@ -1,4 +1,5 @@
 """Testes antecipatórios (A109): metamórfico + golden."""
+
 from aluguel_indice_dados.finance import comparar_indices, exportar_json, reajuste
 
 
