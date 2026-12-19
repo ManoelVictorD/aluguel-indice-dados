@@ -8,6 +8,10 @@ IPCA de 2027 entra na conta.**
 
 Demo: https://manoelvictord.github.io/aluguel-indice-dados/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## A dor
 
 Quem renova ou reajusta contrato decide no escuro: a calculadora da
