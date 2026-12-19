@@ -16,8 +16,7 @@ def test_index_csp_sem_frame_ancestors():
 
 def test_index_numeros_oficiais_com_fonte():
     html = _ler("docs/index.html")
-    for trecho in ("6,26%", "4,82%", "4,68%", "R$ 28,80/mês",
-                   "27/11/2026", "11/12/2026", "3,85%", "4,64%"):
+    for trecho in ("6,26%", "4,82%", "4,68%", "R$ 28,80/mês", "27/11/2026", "11/12/2026", "3,85%", "4,64%"):
         assert trecho in html
 
 

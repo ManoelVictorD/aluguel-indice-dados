@@ -8,6 +8,7 @@ Regras de honestidade do projeto:
   partir de janeiro/2027) é um modelo simplificado e declarado: o peso
   efetivo do aluguel no acumulado de 12 meses sobe um mês por vez.
 """
+
 from __future__ import annotations
 
 import csv
@@ -61,31 +62,21 @@ def comparar_indices(aluguel_mensal: float, acumulados: dict) -> dict:
     por_indice = {}
     for indice in INDICES:
         valor = acumulados.get(indice)
-        por_indice[indice] = None if valor is None else reajuste(
-            aluguel_mensal, valor)
+        por_indice[indice] = None if valor is None else reajuste(aluguel_mensal, valor)
     presentes = {k: v for k, v in por_indice.items() if v is not None}
     diferencas = {}
     chaves = list(presentes)
     for i, a in enumerate(chaves):
-        for b in chaves[i + 1:]:
+        for b in chaves[i + 1 :]:
             diferencas[f"{a} - {b}"] = {
-                "diferenca_mensal": round(
-                    presentes[a]["novo_aluguel"]
-                    - presentes[b]["novo_aluguel"], 2),
-                "diferenca_12_meses": round(
-                    presentes[a]["custo_12_meses"]
-                    - presentes[b]["custo_12_meses"], 2),
-                "diferenca_pp": round(
-                    presentes[a]["acumulado_12m_pct"]
-                    - presentes[b]["acumulado_12m_pct"], 2),
+                "diferenca_mensal": round(presentes[a]["novo_aluguel"] - presentes[b]["novo_aluguel"], 2),
+                "diferenca_12_meses": round(presentes[a]["custo_12_meses"] - presentes[b]["custo_12_meses"], 2),
+                "diferenca_pp": round(presentes[a]["acumulado_12m_pct"] - presentes[b]["acumulado_12m_pct"], 2),
             }
-    menor = min(presentes, key=lambda k: presentes[k]["novo_aluguel"],
-                default=None)
-    maior = max(presentes, key=lambda k: presentes[k]["novo_aluguel"],
-                default=None)
+    menor = min(presentes, key=lambda k: presentes[k]["novo_aluguel"], default=None)
+    maior = max(presentes, key=lambda k: presentes[k]["novo_aluguel"], default=None)
     return {
-        "aluguel_atual": round(
-            _validar_numero(aluguel_mensal, "aluguel_mensal", 0, 10_000_000), 2),
+        "aluguel_atual": round(_validar_numero(aluguel_mensal, "aluguel_mensal", 0, 10_000_000), 2),
         "por_indice": por_indice,
         "diferencas": diferencas,
         "menor_indice": menor,
@@ -93,9 +84,11 @@ def comparar_indices(aluguel_mensal: float, acumulados: dict) -> dict:
     }
 
 
-def projecao_nova_cesta(variacao_aluguel_anual_pct: float = 4.68,
-                        peso_atual_pct: float = PESO_CESTA_ATUAL_PCT,
-                        peso_novo_pct: float = PESO_NOVA_CESTA_PCT) -> list[dict]:
+def projecao_nova_cesta(
+    variacao_aluguel_anual_pct: float = 4.68,
+    peso_atual_pct: float = PESO_CESTA_ATUAL_PCT,
+    peso_novo_pct: float = PESO_NOVA_CESTA_PCT,
+) -> list[dict]:
     """Efeito gradual da nova cesta do IPCA ao longo de 2027.
 
     Modelo simplificado declarado: a nova cesta vale a partir de
@@ -106,20 +99,20 @@ def projecao_nova_cesta(variacao_aluguel_anual_pct: float = 4.68,
     à variação anual assumida do aluguel (premissa editável, não
     previsão). Em dezembro/2027 o acumulado já é 100% cesta nova.
     """
-    variacao = _validar_numero(
-        variacao_aluguel_anual_pct, "variacao_aluguel_anual_pct", -50, 200)
+    variacao = _validar_numero(variacao_aluguel_anual_pct, "variacao_aluguel_anual_pct", -50, 200)
     antigo = _validar_numero(peso_atual_pct, "peso_atual_pct", 0, 100)
     novo = _validar_numero(peso_novo_pct, "peso_novo_pct", 0, 100)
     meses = []
     for m in range(1, 13):
         peso_efetivo = ((12 - m) * antigo + m * novo) / 12
-        meses.append({
-            "mes": f"2027-{m:02d}",
-            "meses_cesta_nova_no_acumulado": m,
-            "peso_efetivo_aluguel_pct": round(peso_efetivo, 4),
-            "contribuicao_extra_pp": round(
-                (peso_efetivo - antigo) / 100 * variacao, 4),
-        })
+        meses.append(
+            {
+                "mes": f"2027-{m:02d}",
+                "meses_cesta_nova_no_acumulado": m,
+                "peso_efetivo_aluguel_pct": round(peso_efetivo, 4),
+                "contribuicao_extra_pp": round((peso_efetivo - antigo) / 100 * variacao, 4),
+            }
+        )
     return meses
 
 
@@ -133,32 +126,52 @@ def _celula_segura(valor) -> str:
 def exportar_csv(comparacao: dict, mes_aniversario: str = "2026-12") -> str:
     saida = io.StringIO()
     w = csv.writer(saida, lineterminator="\n")
-    w.writerow(["mes_aniversario", "indice", "acumulado_12m_pct",
-                "aluguel_atual", "aumento_mensal", "novo_aluguel",
-                "custo_12_meses"])
+    w.writerow(
+        [
+            "mes_aniversario",
+            "indice",
+            "acumulado_12m_pct",
+            "aluguel_atual",
+            "aumento_mensal",
+            "novo_aluguel",
+            "custo_12_meses",
+        ]
+    )
     for indice in INDICES:
         r = comparacao["por_indice"][indice]
         if r is None:
-            w.writerow([_celula_segura(mes_aniversario), indice,
-                        "sem fonte registrada", comparacao["aluguel_atual"],
-                        "", "", ""])
+            w.writerow(
+                [
+                    _celula_segura(mes_aniversario),
+                    indice,
+                    "sem fonte registrada",
+                    comparacao["aluguel_atual"],
+                    "",
+                    "",
+                    "",
+                ]
+            )
         else:
-            w.writerow([_celula_segura(mes_aniversario), indice,
-                        r["acumulado_12m_pct"], r["aluguel_atual"],
-                        r["aumento_mensal"], r["novo_aluguel"],
-                        r["custo_12_meses"]])
+            w.writerow(
+                [
+                    _celula_segura(mes_aniversario),
+                    indice,
+                    r["acumulado_12m_pct"],
+                    r["aluguel_atual"],
+                    r["aumento_mensal"],
+                    r["novo_aluguel"],
+                    r["custo_12_meses"],
+                ]
+            )
     return saida.getvalue()
 
 
 def exportar_json(comparacao: dict, mes_aniversario: str = "2026-12") -> str:
-    return json.dumps(
-        {"mes_aniversario": mes_aniversario, **comparacao},
-        ensure_ascii=False, indent=2) + "\n"
+    return json.dumps({"mes_aniversario": mes_aniversario, **comparacao}, ensure_ascii=False, indent=2) + "\n"
 
 
 def _brl(valor: float) -> str:
-    return "R$ " + f"{valor:,.2f}".replace(",", "X").replace(
-        ".", ",").replace("X", ".")
+    return "R$ " + f"{valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
 def exportar_texto(comparacao: dict, mes_aniversario: str = "2026-12") -> str:
@@ -169,18 +182,17 @@ def exportar_texto(comparacao: dict, mes_aniversario: str = "2026-12") -> str:
     for indice in INDICES:
         r = comparacao["por_indice"][indice]
         if r is None:
-            linhas.append(f"{indice}: sem acumulado com fonte registrada "
-                          "para este mês (preencha com o valor oficial).")
+            linhas.append(f"{indice}: sem acumulado com fonte registrada para este mês (preencha com o valor oficial).")
         else:
             linhas.append(
                 f"{indice} ({r['acumulado_12m_pct']:.2f}% em 12 meses): "
                 f"novo aluguel {_brl(r['novo_aluguel'])} "
                 f"(+{_brl(r['aumento_mensal'])}/mês, "
-                f"+{_brl(r['aumento_12_meses'])} em 12 meses).")
+                f"+{_brl(r['aumento_12_meses'])} em 12 meses)."
+            )
     for nome, d in comparacao["diferencas"].items():
         linhas.append(
-            f"Diferença {nome}: {_brl(d['diferenca_mensal'])}/mês "
-            f"({_brl(d['diferenca_12_meses'])} em 12 meses).")
-    linhas.append("Confira índice, mês de aniversário e defasagem na "
-                  "cláusula do contrato antes de decidir.")
+            f"Diferença {nome}: {_brl(d['diferenca_mensal'])}/mês ({_brl(d['diferenca_12_meses'])} em 12 meses)."
+        )
+    linhas.append("Confira índice, mês de aniversário e defasagem na cláusula do contrato antes de decidir.")
     return "\n".join(linhas) + "\n"

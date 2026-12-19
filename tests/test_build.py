@@ -22,9 +22,12 @@ def test_build_arquivos_gerados():
     assert (RAIZ / "data/processed/simulacoes.csv").exists()
     assert (RAIZ / "data/processed/aluguel.duckdb").exists()
     m = json.loads((RAIZ / "data/processed/metricas.json").read_text("utf-8"))
-    assert m["dezembro_2026_oficial"] == {
-        "IGP-M": 6.26, "IPCA": 4.82, "IVAR": 4.68}
+    assert m["dezembro_2026_oficial"] == {"IGP-M": 6.26, "IPCA": 4.82, "IVAR": 4.68}
     assert len(m["projecao_nova_cesta_2027"]) == 12
     assert set(m["hashes_raw_sha256"]) == {
-        "series.csv", "cenarios.csv", "parametros.csv", "fontes.csv",
-        "a_verificar.csv"}
+        "series.csv",
+        "cenarios.csv",
+        "parametros.csv",
+        "fontes.csv",
+        "a_verificar.csv",
+    }

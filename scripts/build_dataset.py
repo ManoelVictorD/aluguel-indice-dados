@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Valida, simula contratos de dezembro/2026 e gera metricas.json + DuckDB."""
+
 import sys
 from pathlib import Path
 

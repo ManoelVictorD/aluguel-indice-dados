@@ -13,11 +13,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 
 def test_visual_regression_estrutura():
     html = (RAIZ / "docs/index.html").read_text(encoding="utf-8")
-    snap = json.loads(
-        (RAIZ / "tests/visual-regression-snapshots/index-estrutura.json").read_text(
-            encoding="utf-8"
-        )
-    )
+    snap = json.loads((RAIZ / "tests/visual-regression-snapshots/index-estrutura.json").read_text(encoding="utf-8"))
     assert re.findall(r'id="([^"]+)"', html) == snap["ids"]
     assert re.findall(r"<h([1-6])[ >]", html) == snap["titulos"]
     assert len(re.findall(r"<h1[ >]", html)) == snap["h1"]

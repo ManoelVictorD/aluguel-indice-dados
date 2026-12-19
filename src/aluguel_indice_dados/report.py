@@ -1,4 +1,5 @@
 """Relatório estático (report/index.html) gerado das métricas, sem JS."""
+
 from __future__ import annotations
 
 import html
@@ -11,8 +12,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 def _brl(v) -> str:
     if v is None:
         return "—"
-    return "R$ " + f"{v:,.2f}".replace(",", "X").replace(
-        ".", ",").replace("X", ".")
+    return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
 def render() -> Path:
@@ -28,14 +28,16 @@ def render() -> Path:
         f"<td>{_brl(s['novo_aluguel_ivar'])}</td>"
         f"<td><strong>{_brl(s['diferenca_igpm_ipca_mensal'])}</strong></td>"
         "</tr>"
-        for s in m["simulacoes"])
+        for s in m["simulacoes"]
+    )
     cesta = "".join(
         "<tr>"
         f"<td>{html.escape(c['mes'])}</td>"
         f"<td>{c['meses_cesta_nova_no_acumulado']} de 12</td>"
         f"<td>{c['peso_efetivo_aluguel_pct']:.2f}%</td>"
         f"<td>+{c['contribuicao_extra_pp']:.4f} p.p.</td></tr>"
-        for c in m["projecao_nova_cesta_2027"])
+        for c in m["projecao_nova_cesta_2027"]
+    )
     doc = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -61,17 +63,17 @@ td{{border-bottom:1px solid #ddd2b8;padding:.45rem .5rem}}
 <header><h1>Aluguel <span>Índice Dados</span></h1>
 <p>Reajuste de dezembro/2026: IGP-M 6,26% (FGV, 27/11/2026) × IPCA
 4,82% (IBGE, 11/12/2026) × IVAR 4,68% (FGV). Foto de
-{html.escape(m['gerado_em'])}; contratos sintéticos declarados; meses
+{html.escape(m["gerado_em"])}; contratos sintéticos declarados; meses
 sem fonte oficial nascem vazios e editáveis, nunca inventados.</p></header>
 <main>
 <section class="kpis">
-<div class="kpi"><b>{_brl(ex['diferenca_igpm_ipca_mensal'])}</b>diferença
+<div class="kpi"><b>{_brl(ex["diferenca_igpm_ipca_mensal"])}</b>diferença
 IGP-M × IPCA por mês num aluguel de R$ 2.000</div>
-<div class="kpi"><b>{_brl(ex['diferenca_igpm_ipca_12_meses'])}</b>a mesma
+<div class="kpi"><b>{_brl(ex["diferenca_igpm_ipca_12_meses"])}</b>a mesma
 diferença em 12 meses</div>
-<div class="kpi"><b>{_brl(ex['novo_aluguel_ivar'])}</b>novo aluguel do
+<div class="kpi"><b>{_brl(ex["novo_aluguel_ivar"])}</b>novo aluguel do
 exemplo pelo IVAR, o menor dos três em dezembro/2026</div>
-<div class="kpi"><b>{a['linhas_a_verificar_editaveis']}</b>linhas da série
+<div class="kpi"><b>{a["linhas_a_verificar_editaveis"]}</b>linhas da série
 2026 sem fonte registrada, vazias e editáveis</div>
 </section>
 <h2>Contratos sintéticos no aniversário de dezembro/2026</h2>
@@ -92,8 +94,8 @@ editável, não previsão).</p>
 data. Janeiro a novembro/2026 estão vazios de propósito: preencha com
 o acumulado oficial do seu mês de aniversário antes de usar. Índice,
 defasagem e troca valem o que está na cláusula do contrato.</p></div>
-<p>Dataset v{html.escape(m['versao'])} · gerado em
-{html.escape(m['gerado_em'])} · reproduzível com
+<p>Dataset v{html.escape(m["versao"])} · gerado em
+{html.escape(m["gerado_em"])} · reproduzível com
 <code>python scripts/build_dataset.py</code>.</p>
 </main>
 </body>

@@ -57,8 +57,7 @@ def test_indice_desconhecido_rejeitado():
         comparar_indices(2000, {"IGP-DI": 5.0})
 
 
-@pytest.mark.parametrize("valor", [-1, 10_000_001, float("nan"),
-                                   float("inf"), "2000", True, None])
+@pytest.mark.parametrize("valor", [-1, 10_000_001, float("nan"), float("inf"), "2000", True, None])
 def test_aluguel_invalido_rejeitado(valor):
     with pytest.raises(ValueError):
         reajuste(valor, 6.26)
@@ -78,8 +77,7 @@ def test_cesta_janeiro_um_mes_novo():
     jan = projecao_nova_cesta()[0]
     assert jan["mes"] == "2027-01"
     assert jan["meses_cesta_nova_no_acumulado"] == 1
-    assert jan["peso_efetivo_aluguel_pct"] == pytest.approx(
-        (11 * 3.85 + 4.64) / 12, abs=1e-4)
+    assert jan["peso_efetivo_aluguel_pct"] == pytest.approx((11 * 3.85 + 4.64) / 12, abs=1e-4)
 
 
 def test_cesta_dezembro_tudo_novo():
@@ -96,13 +94,11 @@ def test_cesta_peso_cresce_mes_a_mes():
 
 def test_cesta_contribuicao_extra_dezembro():
     dez = projecao_nova_cesta(4.68)[-1]
-    assert dez["contribuicao_extra_pp"] == pytest.approx(
-        0.79 / 100 * 4.68, abs=1e-4)
+    assert dez["contribuicao_extra_pp"] == pytest.approx(0.79 / 100 * 4.68, abs=1e-4)
 
 
 def test_cesta_variacao_zero_sem_extra():
-    assert all(m["contribuicao_extra_pp"] == 0
-               for m in projecao_nova_cesta(0))
+    assert all(m["contribuicao_extra_pp"] == 0 for m in projecao_nova_cesta(0))
 
 
 def test_exportar_csv_contem_exemplo():
@@ -111,14 +107,12 @@ def test_exportar_csv_contem_exemplo():
 
 
 def test_exportar_csv_sem_fonte_rotulado():
-    csv_texto = exportar_csv(comparar_indices(2000, {"IGP-M": 6.26}),
-                             mes_aniversario="2026-06")
+    csv_texto = exportar_csv(comparar_indices(2000, {"IGP-M": 6.26}), mes_aniversario="2026-06")
     assert "sem fonte registrada" in csv_texto
 
 
 def test_exportar_csv_neutraliza_formula():
-    csv_texto = exportar_csv(comparar_indices(2000, DEZEMBRO_2026),
-                             mes_aniversario="=cmd")
+    csv_texto = exportar_csv(comparar_indices(2000, DEZEMBRO_2026), mes_aniversario="=cmd")
     assert "'=cmd" in csv_texto
 
 

@@ -36,23 +36,24 @@ def test_oficial_sem_fonte_rejeitado(raw):
 
 
 def test_valor_inventado_sem_fonte_rejeitado(raw):
-    _trocar(raw, "series.csv", "2026-01,IGP-M,,a_verificar_editavel",
-            "2026-01,IGP-M,5.55,a_verificar_editavel")
+    _trocar(raw, "series.csv", "2026-01,IGP-M,,a_verificar_editavel", "2026-01,IGP-M,5.55,a_verificar_editavel")
     with pytest.raises(ErroValidacao):
         validar_tudo(raw)
 
 
 def test_mes_extra_oficial_rejeitado(raw):
-    _trocar(raw, "series.csv",
-            "2026-11,IPCA,,a_verificar_editavel,,,",
-            "2026-11,IPCA,4.50,oficial,ibge-ipca-dez-2026,2026-12-11,")
+    _trocar(
+        raw,
+        "series.csv",
+        "2026-11,IPCA,,a_verificar_editavel,,,",
+        "2026-11,IPCA,4.50,oficial,ibge-ipca-dez-2026,2026-12-11,",
+    )
     with pytest.raises(ErroValidacao):
         validar_tudo(raw)
 
 
 def test_fonte_http_rejeitada(raw):
-    _trocar(raw, "fontes.csv", "https://portal.fgv.br/",
-            "http://portal.fgv.br/")
+    _trocar(raw, "fontes.csv", "https://portal.fgv.br/", "http://portal.fgv.br/")
     with pytest.raises(ErroValidacao):
         validar_tudo(raw)
 
