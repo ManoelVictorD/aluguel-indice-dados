@@ -94,3 +94,9 @@ critério seria NÃO PASSA do próprio especialista.
 Arsenal 17/12 aplicado a este repo: evidence-dev/evidence (BI como código) e tradingview/lightweight-charts: série de índices é tabela editorial auditável, não série densa em canvas — decisão: manter tabela+gráfico próprio com fonte por linha; style-dictionary: tokens CSS próprios como fonte única. Watchlist
 edge-ai-for-beginners e Qwen-SVG (sem licença) NÃO são referência
 aprovada e não foram usadas.
+
+## Onda G1 2026-12-19 — classes novas (wf-codeql-linguagens, gh-workflows-ativos)
+
+- Causa/correcao: wf-codeql-linguagens: matriz CodeQL com javascript-typescript, python (security-extended, build-mode none, category por linguagem); preventivo race de caminho em scripts/format-check.mjs: Dirent (withFileTypes), symlink nao seguido, leitura por fd com fstatSync/O_NOFOLLOW, mesmo comportamento e saida.
+- Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
+- AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
