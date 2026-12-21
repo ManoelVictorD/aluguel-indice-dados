@@ -58,3 +58,22 @@ verde no HEAD resultante deste fechamento; HEAD base c5bd700cdc6755a2ad52b0bdafd
 - Causa/correcao: wf-codeql-linguagens: matriz CodeQL com javascript-typescript, python (security-extended, build-mode none, category por linguagem); preventivo race de caminho em scripts/format-check.mjs: Dirent (withFileTypes), symlink nao seguido, leitura por fd com fstatSync/O_NOFOLLOW, mesmo comportamento e saida.
 - Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
+
+## Auditoria especializada — 2026-12-21 (AUD-04, CLS)
+
+- Erro confirmado servindo a interface local (1440/768/390): CLS 0,209 / 0,411 / 0,021 — resultado, fontes e gráfico nasciam pelo JS sem reserva e o aviso de carregando era removido do fluxo, deslocando o cartão visível.
+- Correção na mesma passada: aviso de carregando em overlay fixo (remover não desloca), altura reservada de natureza/fontes/resultado por largura e proporção 12/5 do gráfico em `docs/styles.css`, dentro do orçamento de performance existente. Identidade e interação preservadas.
+- Re-medição local pós-correção (1440/768/390, mesma rota): CLS 0,000 / 0,000 / 0,000, overflow horizontal 0, nenhum erro de console novo, screenshots nos 3 tamanhos olhados.
+- Regressão nomeada pelo erro: `tests/test_regressao_cls_cartao_2026_12_21.py`. Suíte: pytest local 69 passed, 1 skipped (test_build fora: duckdb ausente local, presente no CI); CI do HEAD resultante é o gate final.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | Mantido (base 04:40 de 2026-12-21) | Sem mudança de identidade nesta correção |
+| AUD-02 Layout visual | Mantido (base 04:40 de 2026-12-21) | Screenshots 1440/768/390 pós-correção olhados, overflow 0 |
+| AUD-03 UX/navegação | Mantido (base 04:40 de 2026-12-21) | Interação inalterada |
+| AUD-04 Acessibilidade/performance | PASSA | CLS 0,000/0,000/0,000 pós-correção (antes 0,209 / 0,411 / 0,021), regressão `tests/test_regressao_cls_cartao_2026_12_21.py` |
+| AUD-05 Front-end/console | Mantido (base 04:40 de 2026-12-21) | Nenhum erro de console novo na re-medição |
+| AUD-06 Back-end/dados/segurança | Mantido (base 04:40 de 2026-12-21) | Sem mudança de contrato/dado |
+| AUD-07 Full-stack | Mantido (base 04:40 de 2026-12-21) | Fluxo principal inalterado |
+| AUD-08 Arsenal aplicado | Mantido (base 04:40 de 2026-12-21) | Correção segue a causa provada de CLS (reserva/pré-renderização) |
+| AUD-09 Cético independente | Mantido (base 04:40 de 2026-12-21) | Re-medição independente pós-correção contra o erro nomeado |

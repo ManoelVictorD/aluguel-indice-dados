@@ -104,3 +104,9 @@ header{border-bottom:4px solid #713f12}
 @media (prefers-reduced-motion:reduce){.estado-carregando::before{animation:none}}
 .estado-erro{padding:.9rem 1rem;margin:0 0 1rem;border:1px solid #b91c1c;border-radius:8px;color:#7f1d1d;background:#fef2f2}
 .estado-vazio{padding:.9rem 1rem;text-align:center;opacity:.85}
+
+/*CLS AUD-04 21/12*/
+.estado-carregando{position:fixed;inset:auto 1rem 1rem;margin:0;background:var(--cartao)}
+#natureza-mes{min-height:1.6em}.indice small{min-height:42px}#resultado{min-height:336px}#grafico{aspect-ratio:12/5}
+@media(max-width:900px){#natureza-mes{min-height:3.2em}#resultado{min-height:360px}}
+@media(max-width:560px){#natureza-mes{min-height:6.4em}#resultado{min-height:746px}}
