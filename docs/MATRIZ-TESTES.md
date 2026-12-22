@@ -13,7 +13,7 @@ Regra: camada só é declarada com evidência localizável (arquivo de teste, jo
 | Sistema | ✅ | dataset reconstruído e comparado no CI; demo Pages verificada |
 | E2E/UI | GAP nomeado | demo verificada (200/CSP/console) sem E2E de navegador automatizado — dono: mantenedor |
 | Acessibilidade | evidência | axe-core 4.14.1 real (0 critical/serious) na suite/job CI — onda 6 |
-| Visual/regressão | evidência | snapshot estrutural visual-regression versionado + teste — onda 6 (screenshot pixel segue GAP) |
+| Visual/regressão | evidência | job axe-elevacao em .github/workflows/ci.yml (check axe + visual (elevação onda 6) success no HEAD conferido em 2026-12-22) roda scripts/qa-visual.mjs, que compara o screenshot por pixel com tests/visual-baselines/desktop.png, tablet.png e mobile.png, teto de diff de 4,5% no script; snapshot estrutural versionado segue como complemento |
 | Performance | evidência | performance budget em bytes com teto ratchet no CI — onda 6 |
 | Carga | N/A | estático no Pages, sem serviço próprio |
 | Estresse | GAP nomeado | tetos de CSV testados; sem estresse do build com dataset máximo |
@@ -53,5 +53,4 @@ Pausa design 10:26 respeitada: nenhuma mudança visual/interface; axe/visual
 são testes sobre a UI existente. coverage fail_under 80 (medido 83); mutacao dirigida 3 break 100; axe job CI; visual snapshot docs; perf budget; frescor manifest gerado_em 90d + workflow semanal; innerHTML zero.
 Snapshot local: coleta por tarball do HEAD remoto + .git sincronizado em
 ~/workspace/github-repos após o push (verificação piso-*).
-Restante honesto: GAPs das demais camadas seguem abertos com dono/prazo;
-screenshot pixel, pentest, dispositivo e responsivo não são declarados.
+Restante honesto atualizado em 2026-12-22 (frente C1 visual): screenshot pixel tem gate real citado na linha Visual/regressão e não é mais GAP. Seguem GAP nomeados nas linhas próprias da tabela: componente, E2E/UI, estresse, pentest, property-based, compatibilidade, dispositivo, responsivo, offline/PWA, backup/restore, caos/resiliência, aceitação/UAT, exploratório e usabilidade.
