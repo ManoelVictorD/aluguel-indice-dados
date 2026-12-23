@@ -1,5 +1,13 @@
 # Política de Segurança
 
+## Versões suportadas
+
+| Versão | Suporte |
+|---|---|
+| 1.0.x (atual: 1.0.0) | Sim, correções de segurança |
+| anteriores a 1.0.0 | Não |
+
+
 ## Reportar vulnerabilidade
 
 Use o canal privado do GitHub:
