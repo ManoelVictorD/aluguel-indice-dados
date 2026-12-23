@@ -130,3 +130,6 @@ Regras gratuitas do registro público, sem conta paga. Evidência: job
   `forced-colors: active` via CDP sobre a página real do repositório,
   com `matchMedia` ativo e estilos computados conferidos; números e
   HEAD final no relatório da passada de 2026-12-22 16:30, frente B.
+
+
+- Operação e incidente (ESP-20): procedimento em `docs/RUNBOOK.md`, com sintomas, diagnóstico, mitigação, rollback e taxa de queima do orçamento de erro.
