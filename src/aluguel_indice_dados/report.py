@@ -11,7 +11,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 
 def _brl(v) -> str:
     if v is None:
-        return "—"
+        return "-"
     return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
@@ -44,7 +44,7 @@ def render() -> Path:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-oBzeLkqWzEgieXlmBACzSCCEEFAGMGgpPidXKffhiqU='; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<title>Aluguel Índice Dados — relatório</title>
+<title>Aluguel Índice Dados: relatório</title>
 <style>
 body{{font-family:Georgia,serif;background:#faf6ee;color:#22301f;margin:0}}
 header{{background:#1e4d3b;color:#faf6ee;padding:2.5rem 1.25rem}}
