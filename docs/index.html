@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Reajuste de aluguel de dezembro/2026 nos três índices: IGP-M 6,26% (FGV), IPCA 4,82% (IBGE) e IVAR 4,68% (FGV), série 2026 com fonte e data e projeção da nova cesta do IPCA em 2027.">
-<title>Aluguel Índice Dados — IGP-M × IPCA × IVAR no seu contrato</title>
+<title>Aluguel Índice Dados: IGP-M × IPCA × IVAR no seu contrato</title>
 <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="elevacao-a11y.css">
@@ -25,7 +25,7 @@
   pelo IGP-M</strong> (FGV, 27/11/2026), <strong>4,82% pelo IPCA</strong>
   (IBGE, 11/12/2026) ou <strong>4,68% pelo IVAR</strong> (FGV). Num
   aluguel de R$ 2.000, são <strong>R$ 28,80/mês</strong> de diferença
-  entre IGP-M e IPCA — R$ 345,60 no ano. Simule o seu contrato, veja a
+  entre IGP-M e IPCA, R$ 345,60 no ano. Simule o seu contrato, veja a
   série de 2026 com fonte e data e o efeito gradual da nova cesta do
   IPCA em 2027.</p>
   <nav>
@@ -51,15 +51,15 @@
   </div>
   <p id="natureza-mes" class="natureza" aria-live="polite"></p>
   <div class="grade-indices">
-    <label class="indice igpm">IGP-M — acumulado 12 meses (%)
+    <label class="indice igpm">IGP-M, acumulado 12 meses (%)
       <input id="pct-igpm" type="number" min="-50" max="200" step="0.01">
       <small id="fonte-igpm"></small>
     </label>
-    <label class="indice ipca">IPCA — acumulado 12 meses (%)
+    <label class="indice ipca">IPCA, acumulado 12 meses (%)
       <input id="pct-ipca" type="number" min="-50" max="200" step="0.01">
       <small id="fonte-ipca"></small>
     </label>
-    <label class="indice ivar">IVAR — acumulado 12 meses (%)
+    <label class="indice ivar">IVAR, acumulado 12 meses (%)
       <input id="pct-ivar" type="number" min="-50" max="200" step="0.01">
       <small id="fonte-ivar"></small>
     </label>
@@ -96,9 +96,9 @@
   4,64%</strong> a partir de <strong>janeiro/2027</strong> (IBGE). Como
   o acumulado de 12 meses mistura meses antigos e novos, o efeito entra
   <strong>um mês por vez</strong>: só em dezembro/2027 o acumulado é
-  100% cesta nova. Modelo simplificado declarado — ajuste a variação
+  100% cesta nova. Modelo simplificado declarado, ajuste a variação
   anual assumida do aluguel e veja a contribuição extra estimada.</p>
-  <label class="largura">Variação anual assumida do aluguel (% — premissa editável, não é previsão)
+  <label class="largura">Variação anual assumida do aluguel (%, premissa editável, não é previsão)
     <input id="variacao-cesta" type="number" min="-50" max="200" step="0.01" value="4.68">
   </label>
   <div id="grafico-cesta" role="img" aria-label="Gráfico do peso efetivo do aluguel no acumulado do IPCA ao longo de 2027"></div>

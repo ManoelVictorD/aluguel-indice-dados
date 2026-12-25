@@ -207,7 +207,7 @@ function exportar(formato) {
     baixar("aluguel-indice-dados.json",
       JSON.stringify(r, null, 2) + "\n", "application/json");
   } else {
-    var partes = ["Reajuste de aluguel — aniversário " + r.mes,
+    var partes = ["Reajuste de aluguel, aniversário " + r.mes,
       "Aluguel atual: " + brl(r.aluguel)];
     r.resultados.forEach(function (x) {
       partes.push(x.pct === null
@@ -231,7 +231,7 @@ function tabelaSerie() {
     INDICES.forEach(function (ix) {
       var linha = linhaSerie(mes, ix.nome);
       tr.appendChild(texto("td", linha && linha.acumulado_12m_pct
-        ? pct(parseFloat(linha.acumulado_12m_pct)) : "— a verificar"));
+        ? pct(parseFloat(linha.acumulado_12m_pct)) : "- a verificar"));
     });
     tr.appendChild(texto("td", m === 12
       ? "oficial, com fonte e data" : "vazio e editável, sem fonte registrada"));
@@ -286,7 +286,7 @@ function desenharCesta() {
   });
   var eixo = svgEl("text", { x: 360, y: 272, "text-anchor": "middle",
     "font-size": "14", fill: "#5a6650" });
-  eixo.textContent = "Peso efetivo do aluguel no acumulado de 12 meses — jan a dez/2027";
+  eixo.textContent = "Peso efetivo do aluguel no acumulado de 12 meses, jan a dez/2027";
   svg.appendChild(eixo);
   caixa.appendChild(svg);
 }
@@ -298,7 +298,7 @@ function listaAVerificar() {
     return;
   }
   (DADOS.a_verificar || []).forEach(function (item) {
-    ul.appendChild(texto("li", item.item + " — " + item.motivo +
+    ul.appendChild(texto("li", item.item + ", " + item.motivo +
       " (" + item.status + ")."));
   });
 }
