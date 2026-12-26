@@ -138,3 +138,32 @@ Regras gratuitas do registro público, sem conta paga. Evidência: job
 
 - ESP-18 Documentação e DX: PASSA nesta passada. Criado `llms.txt` na raiz com título, resumo coerente com o README e links só para arquivos existentes, conferidos um a um. Índice Diátaxis em `docs/DOCUMENTACAO.md` separando tutorial, guia de tarefa, referência e explicação sobre os documentos que existem, com modo ausente registrado quando for o caso, sem conteúdo inventado.
 - ESP-19 Release e supply chain: PASSA nesta passada no recorte conferido. `SECURITY.md` ganhou tabela de versões suportadas verdadeira para a versão real do repo (1.0.0), preservado o canal de reporte já existente. CHANGELOG conferido contra essa versão. Sem docs/RELEASE.md próprio até esta data: lacuna registrada, nenhum guia inventado.
+
+## ESP-15 a ESP-21 em 2026-12-26, Aluguel Índice Dados
+
+IGP-M, IPCA e IVAR no mesmo contrato: a passada conferiu as quatro
+páginas publicadas e o caminho do dado até elas.
+
+- ESP-15: N/A nomeado. Nenhuma das páginas exibe imagem de conteúdo;
+  o fundo é pauta em CSS e os raster são ícones e capturas do
+  manifesto. Sem elemento de imagem, não há srcset para declarar.
+- ESP-16: PASSA. Cada página tem título descritivo próprio e único:
+  comparador na entrada, fontes, metodologia e relatório nomeados
+  um a um, sem repetição entre eles.
+- ESP-17: PASSA com correção. Varredura no código das páginas e dos
+  scripts; o registro do service worker falhava em silêncio e ganhou
+  justificativa escrita. Os blocos do QA visual já declaravam o
+  motivo de seguir, como cache ausente e corpo ilegível virando
+  ausência registrada.
+- ESP-18: PASSA com correção. `.env.example` novo documenta
+  QA_VIEWPORTS, os caminhos de navegador e as marcas da plataforma,
+  únicas leituras de ambiente do repositório.
+- ESP-19: PASSA. Dependency review no ci.yml restrito a pull request,
+  action fixada por SHA completo e registrada no actions.lock, com
+  falha em severidade alta para dependência adicionada ou atualizada.
+- ESP-20: PASSA com correção. O SLO passou a nomear o chamado humano:
+  índice publicado errado de forma reproduzível ou página fora, com
+  impacto em quem calcula o reajuste e ação esperando decisão.
+- ESP-21: N/A nomeado. O dataset de índices é dado oficial compilado,
+  sem treino de modelo nem serviço de inferência; a projeção da cesta
+  é conta declarada, não modelo servido.

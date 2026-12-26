@@ -28,3 +28,5 @@ tools-axe/node_modules/
 **/.pytest_cache/
 **/__pycache__/
 **/.hypothesis/
+.env
+!.env.example
